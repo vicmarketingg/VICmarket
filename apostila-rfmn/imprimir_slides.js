@@ -11,8 +11,8 @@ const { chromium } = require('playwright');
   await page.goto('file://' + path.resolve(src), { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   // carrega as fontes antes de medir (sem elas a distribuição nos slides sairia errada)
-  await page.evaluate(async () => { for (const f of ['22px Jost', '600 22px Jost', '46px "Playfair Display"', 'italic 46px "Playfair Display"']) await document.fonts.load(f); });
-  const ok = await page.evaluate(() => ['Playfair', 'Jost'].every((f) => [...document.fonts].some((x) => x.status === 'loaded' && x.family.includes(f))));
+  await page.evaluate(async () => { for (const f of ['23px Inter', '600 23px Inter', '700 54px Montserrat', '200 54px Montserrat', '500 18px Montserrat', '36px "Playfair Display"', 'italic 36px "Playfair Display"']) await document.fonts.load(f); });
+  const ok = await page.evaluate(() => ['Playfair', 'Inter', 'Montserrat'].every((f) => [...document.fonts].some((x) => x.status === 'loaded' && x.family.includes(f))));
   if (!ok) throw new Error('fontes não carregaram');
   await page.evaluate(() => window.__render(JSON.parse(document.getElementById('data').textContent)));
   await page.evaluate(() => window.__fit());
