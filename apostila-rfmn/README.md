@@ -1,0 +1,13 @@
+# Apostila de Radiofrequência Microagulhada — identidade Lívia Serpa
+
+Refaz a diagramação da apostila (PDF exportado sem identidade) com as cores e fontes da Lívia, sem alterar o conteúdo.
+
+```
+pip install pymupdf
+python3 apostila-rfmn/extrair.py original.pdf conteudo.json        # texto, listas, tabelas e links
+python3 apostila-rfmn/montar.py conteudo.json saida [foto.jpg]     # capa.html e miolo.html
+NODE_PATH=<pasta com playwright> node apostila-rfmn/imprimir.js saida
+```
+
+Depois junte `capa.pdf` e `miolo.pdf` (pymupdf `insert_pdf`). A foto opcional vai no lado direito da capa.
+Os PDFs gerados ficam fora do repositório (`saida/`).
