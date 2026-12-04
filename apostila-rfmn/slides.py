@@ -8,26 +8,26 @@ FONTS = '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@20
 
 CSS = """
 /* Mesmo padrão visual do PDF do curso de Laser de CO2 (versão Lívia Serpa) */
-:root { --bg1:#16273B; --bg2:#122134; --bg3:#0E192B; --card:#1C3049; --card-head:#22385A; --line:rgba(224,187,162,.30); --grid:rgba(160,180,205,.16);
-  --cream:#F6F2E9; --text:#DCE2EA; --muted:#9FAEC0; --rg:#E0BBA2; --rg2:#C9A98C; --rg-dim:rgba(224,187,162,.55);
+:root { --bg1:#16273B; --bg2:#122134; --bg3:#0E192B; --card:#1C3049; --card-head:#22385A; --line:#575A64; --grid:#31455E;
+  --cream:#F6F2E9; --text:#DCE2EA; --muted:#9FAEC0; --rg:#E0BBA2; --rg2:#C9A98C; --rg-dim:#847773;
   --title:'Montserrat', 'Segoe UI', sans-serif; --sans:'Inter', 'Segoe UI', sans-serif; --serif:'Playfair Display', Georgia, serif; }
 * { box-sizing:border-box; margin:0; padding:0; }
 html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 @page { size:1600px 900px; margin:0; }
 body { background:#000; }
 .slide { width:1600px; height:900px; position:relative; overflow:hidden; color:var(--text); font-family:var(--sans); break-after:page;
-  background:linear-gradient(170deg, #182A40 0%, var(--bg2) 50%, var(--bg3) 100%); }  /* sem transparência: alguns visualizadores de PDF pintam degradê transparente de rosa */
+  background:#13233A; }  /* cor sólida: visualizadores de PDF desenham degradês de forma diferente (aparecia mancha rosa) */
 .brand { position:absolute; right:108px; top:76px; text-align:right; }
 .brand .n { font-family:var(--serif); font-size:36px; letter-spacing:.2em; color:var(--rg2); margin-right:-.2em; line-height:1; }
 .brand .s { font-family:var(--title); font-size:14px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:#C8CED8; margin-top:12px; margin-right:-.16em; }
-.kicker { position:absolute; left:108px; top:86px; font-family:var(--title); font-size:18px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--rg); max-width:880px; }
-.kicker::after { content:''; display:block; width:450px; height:1.5px; margin-top:16px; background:linear-gradient(90deg, #A88F7E, #162739); }
-.title { position:absolute; left:108px; right:108px; top:172px; font-family:var(--title); font-weight:700; font-size:54px; line-height:1.12; text-transform:uppercase; color:var(--cream); letter-spacing:.005em; }
+.kicker { position:absolute; left:108px; top:86px; font-family:var(--title); font-size:18px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--rg); max-width:1000px; white-space:nowrap; overflow:hidden; }
+.kicker::after { content:''; display:block; width:450px; height:1.5px; margin-top:16px; background:#8C7A6E; }
+.title { position:absolute; left:108px; right:108px; top:172px; font-family:var(--title); font-weight:700; font-size:54px; line-height:1.12; text-transform:uppercase; color:var(--cream); letter-spacing:.005em; text-wrap:balance; }
 .title .hl { color:var(--rg); }
 .title .cont { font-family:var(--title); font-weight:500; font-size:16px; letter-spacing:.18em; color:var(--muted); margin-left:18px; vertical-align:middle; }
 .content { position:absolute; left:108px; right:108px; top:270px; bottom:90px; font-size:23px; line-height:1.5; overflow:hidden; }
 .content > * + * { margin-top:16px; }
-.foot { position:absolute; left:108px; right:108px; bottom:36px; display:flex; justify-content:space-between; font-family:var(--title); font-size:12px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:rgba(159,174,192,.55); }
+.foot { position:absolute; left:108px; right:108px; bottom:36px; display:flex; justify-content:space-between; font-family:var(--title); font-size:12px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:#606F84; }
 b, strong { font-weight:600; color:var(--cream); }
 .lead-b b:first-child { color:var(--rg); }
 a { color:var(--rg); text-decoration:none; border-bottom:1px solid var(--rg-dim); }
@@ -52,7 +52,7 @@ td.ev { text-align:center; }
   background:no-repeat center / 26px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E0BBA2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E"); }
 .callout.atencao::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E0BBA2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 2.8 19.5h18.4z'/%3E%3Cpath d='M12 10v4.5M12 17.2h.01'/%3E%3C/svg%3E"); }
 .callout b:first-child { color:var(--rg); }
-.fonte { font-size:.7em; color:var(--muted); }
+.fonte { font-size:max(16px,.7em); color:var(--muted); }
 .refs .content { font-size:16px; line-height:1.4; }
 .refs .content li + li { margin-top:5px; }
 .refs .refgrupo { font-family:var(--title); font-weight:600; font-size:17px; letter-spacing:.12em; text-transform:uppercase; color:var(--rg); }
@@ -61,7 +61,7 @@ td.ev { text-align:center; }
 .opener .num { position:absolute; left:100px; top:150px; font-family:var(--title); font-weight:200; font-size:200px; line-height:1; color:var(--rg); letter-spacing:-.02em; }
 .opener .ob { position:absolute; left:108px; top:400px; width:1300px; }
 .opener .mk { font-family:var(--title); font-size:18px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--rg); }
-.opener h2 { margin-top:18px; font-family:var(--title); font-weight:700; font-size:76px; line-height:1.06; text-transform:uppercase; color:var(--cream); }
+.opener h2 { margin-top:18px; font-family:var(--title); font-weight:700; font-size:76px; line-height:1.06; text-transform:uppercase; color:var(--cream); text-wrap:balance; }
 .opener h2 .hl { color:var(--rg); }
 .opener .intro { margin-top:34px; width:1080px; font-size:26px; line-height:1.5; color:var(--text); }
 
@@ -69,7 +69,7 @@ td.ev { text-align:center; }
 .capa .foto { position:absolute; right:0; top:0; width:52%; height:100%; background-size:cover; background-position:50% 18%; }
 .capa .foto { -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 45%); }
 .capa .ck { position:absolute; left:108px; top:150px; font-family:var(--title); font-size:20px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--rg); }
-.capa .ck::after { content:''; display:block; width:500px; height:1.5px; margin-top:18px; background:linear-gradient(90deg, rgba(224,187,162,.7), rgba(224,187,162,0)); }
+.capa .ck::after { content:''; display:block; width:500px; height:1.5px; margin-top:18px; background:#8C7A6E; }
 .capa h1.curto { font-size:132px; }
 .capa .cb { position:absolute; left:108px; top:300px; width:1100px; }
 .capa h1 { font-family:var(--title); font-weight:700; font-size:92px; line-height:1.04; text-transform:uppercase; color:var(--cream); }
@@ -80,9 +80,9 @@ td.ev { text-align:center; }
 
 /* sumário */
 .toc { columns:2; column-gap:80px; }
-.toc li { break-inside:avoid; padding:14px 0 14px 86px; border-bottom:1px solid var(--grid); margin:0 !important; }
+.toc li { break-inside:avoid; padding:14px 0 14px 128px; border-bottom:1px solid var(--grid); margin:0 !important; }
 .toc li::before { content:attr(data-n); position:absolute; left:0; top:10px; font-family:var(--title); font-weight:200; font-size:40px; color:var(--rg); background:none; width:auto; height:auto; border-radius:0; }
-.toc .tk { display:block; font-family:var(--title); font-size:13px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+.toc .tk { display:block; font-family:var(--title); font-size:15px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
 .toc .tt { font-size:23px; color:var(--cream); font-weight:500; }
 """
 
@@ -137,9 +137,9 @@ function paginate(sec) {
     box = frame(sec, true); queue.unshift(el);
   }
 }
-// slides com pouco texto: aumenta a letra até preencher (no máximo 27px)
+// slides com pouco texto: aumenta a letra até preencher (no máximo 30px)
 window.__fit = () => { for (const c of document.querySelectorAll('.slide:not(.refs) .content')) { if (c.querySelector('.toc') || c.dataset.fixed) continue;
-  let size = 23; while (size < 28) { c.style.fontSize = (size + 1) + 'px'; if (over(c)) { c.style.fontSize = size + 'px'; break; } size++; } } };
+  let size = 23; while (size < 30) { c.style.fontSize = (size + 1) + 'px'; if (over(c)) { c.style.fontSize = size + 'px'; break; } size++; } } };
 window.__render = (data) => { for (const sec of data) { if (sec.raw) { const d = document.createElement('div'); d.innerHTML = sec.raw; document.body.appendChild(d.firstElementChild); } else paginate(sec); } };
 """
 
@@ -187,7 +187,8 @@ def build(blocks, foto=None, desc=None):
             continue
         if t == 'h3':
             mm = re.match(r'^(\d+[A-Z]?\.\d+)\s+(.*)$', b['html'])
-            start(mm.group(2) if mm else b['html'], f'{mm.group(1)} · {mod_title}' if mm else mod_title)
+            curto = re.split(r'\s+(?:e|para)\s+|:', mod_title)[0] if len(mod_title) > 40 else mod_title
+            start(mm.group(2) if mm else b['html'], f'{mm.group(1)} · {curto}' if mm else curto)
             continue
         # primeiro parágrafo depois do título do módulo vira a introdução do slide de abertura
         if cur is None and sections and sections[-1].get('opener') and t == 'p' and '<div class="intro"></div>' in sections[-1]['raw']:
