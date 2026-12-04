@@ -11,3 +11,13 @@ NODE_PATH=<pasta com playwright> node apostila-rfmn/imprimir.js saida
 
 Depois junte `capa.pdf` e `miolo.pdf` (pymupdf `insert_pdf`). A foto opcional vai no lado direito da capa.
 Os PDFs gerados ficam fora do repositório (`saida/`).
+
+## Versão em slides (16:9)
+
+```
+python3 apostila-rfmn/slides.py conteudo.json slides.html [foto.jpg]
+NODE_PATH=<pasta com playwright> node apostila-rfmn/imprimir_slides.js slides.html saida.pdf
+```
+
+Cada seção vira um ou mais slides (tabelas e listas longas continuam no slide seguinte, sem perder linhas);
+cada módulo abre com um slide de capítulo. A foto opcional entra no lado direito da capa.
