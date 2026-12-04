@@ -70,9 +70,11 @@ td.ev { text-align:center; }
 .capa .foto { -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 45%); }
 .capa .ck { position:absolute; left:108px; top:150px; font-family:var(--title); font-size:20px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--rg); }
 .capa .ck::after { content:''; display:block; width:500px; height:1.5px; margin-top:18px; background:linear-gradient(90deg, rgba(224,187,162,.7), rgba(224,187,162,0)); }
-.capa h1 { position:absolute; left:108px; top:310px; width:900px; font-family:var(--title); font-weight:700; font-size:92px; line-height:1.04; text-transform:uppercase; color:var(--cream); }
+.capa h1.curto { font-size:132px; }
+.capa .cb { position:absolute; left:108px; top:300px; width:1100px; }
+.capa h1 { font-family:var(--title); font-weight:700; font-size:92px; line-height:1.04; text-transform:uppercase; color:var(--cream); }
 .capa h1 .hl { color:var(--rg); }
-.capa .sub { position:absolute; left:108px; top:540px; width:820px; font-size:30px; line-height:1.45; color:var(--text); }
+.capa .sub { margin-top:34px; width:820px; font-size:30px; line-height:1.45; color:var(--text); }
 .capa .pill { position:absolute; left:108px; top:700px; padding:14px 26px; border:1.5px solid var(--rg); border-radius:40px; font-family:var(--title); font-size:19px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--rg); }
 .capa .brand { top:150px; }
 
@@ -86,7 +88,7 @@ td.ev { text-align:center; }
 
 PAGINAR = r"""
 const BRAND = '<div class="brand"><div class="n">LÍVIA SERPA</div><div class="s">Tecnologias aplicadas à estética</div></div>';
-const FOOT = (t) => `<div class="foot"><span>Radiofrequência Microagulhada</span><span>${t}</span></div>`;
+const FOOT = (t) => `<div class="foot"><span>${window.__TITULO || ''}</span><span>${t}</span></div>`;
 function frame(sec, cont) {
   const s = document.createElement('section');
   s.className = 'slide' + (sec.refs ? ' refs' : '');
@@ -154,7 +156,9 @@ def two_tone(t):
     return ' '.join(w[:k]) + (f' <span class="hl">{" ".join(w[k:])}</span>' if w[k:] else '')
 
 
-def build(blocks, foto=None):
+def build(blocks, foto=None, desc=None):
+    h1 = next((b['html'] for b in blocks if b['type'] == 'h1'), '')
+    titulo = re.split(r'\s+—\s+', h1)[0]  # "Linear Z (HIFU) — Apostila para Médicos" -> "Linear Z (HIFU)"
     sections, toc = [], []
     mod_label, mod_title, refs = '', '', False
     cur = None
@@ -170,9 +174,9 @@ def build(blocks, foto=None):
             continue
         if t == 'h2':
             refs = b['html'].startswith('Referências')
-            m = re.match(r'^Módulo (\d+)\s+—\s+(.*)$', b['html'])
-            num, mod_title = (m.group(1).zfill(2), m.group(2)) if m else ('', b['html'])
-            mod_label = f'Módulo {int(num)}' if m else ('Antes de começar' if b['html'] == 'Apresentação' else 'Bibliografia')
+            m = re.match(r'^Módulo (\d+[A-Z]?)\s+—\s+(.*)$', b['html'])
+            num, mod_title = (m.group(1).zfill(2 + (not m.group(1)[-1].isdigit())), m.group(2)) if m else ('', b['html'])
+            mod_label = f'Módulo {m.group(1)}' if m else ('Antes de começar' if b['html'] == 'Apresentação' else 'Bibliografia')
             toc.append((num or '·', mod_label, mod_title))
             if m:
                 sections.append(dict(raw=f'<section class="slide opener"><div class="num">{num}</div><div class="ob"><div class="mk">{mod_label}</div><h2>{two_tone(mod_title)}</h2><div class="intro"></div></div>'
@@ -182,7 +186,7 @@ def build(blocks, foto=None):
                 start(mod_title, mod_label)
             continue
         if t == 'h3':
-            mm = re.match(r'^(\d+\.\d+)\s+(.*)$', b['html'])
+            mm = re.match(r'^(\d+[A-Z]?\.\d+)\s+(.*)$', b['html'])
             start(mm.group(2) if mm else b['html'], f'{mm.group(1)} · {mod_title}' if mm else mod_title)
             continue
         # primeiro parágrafo depois do título do módulo vira a introdução do slide de abertura
@@ -196,19 +200,21 @@ def build(blocks, foto=None):
     img = ''
     if foto:
         img = f'<div class="foto" style="background-image:url(data:image/jpeg;base64,{base64.b64encode(open(foto, "rb").read()).decode()})"></div>'
-    capa = (f'<section class="slide capa">{img}<h1>Radiofrequência <span class="hl">Microagulhada</span></h1>'
-            '<div class="sub">Da física e da biologia do tecido aos protocolos por indicação, com segurança e nível de evidência em cada recomendação.</div>'
-            ''
-            '<div class="brand"><div class="n">LÍVIA SERPA</div><div class="s">Tecnologias aplicadas à estética</div></div></section>')
+    capa = (f'<section class="slide capa">{img}<div class="cb"><h1 class="{'curto' if len(titulo) < 20 else ''}">{two_tone(titulo)}</h1>'
+            + (f'<div class="sub">{desc}</div>' if desc else '') + '</div>'
+            + '<div class="brand"><div class="n">LÍVIA SERPA</div><div class="s">Tecnologias aplicadas à estética</div></div></section>')
     toc_html = ''.join(f'<li data-n="{n}"><span class="tk">{k}</span><span class="tt">{t}</span></li>' for n, k, t in toc)
     sumario = (f'<section class="slide"><div class="kicker">Conteúdo</div><div class="brand"><div class="n">LÍVIA SERPA</div><div class="s">Tecnologias aplicadas à estética</div></div>'
                f'<h3 class="title">Sumário <span class="hl">do curso</span></h3><div class="content"><ul class="toc">{toc_html}</ul></div></section>')
     data = [dict(raw=capa), dict(raw=sumario)] + [s if not s.get('opener') else dict(raw=s['raw']) for s in sections]
     return (f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>'
-            f'<script>{PAGINAR}</script><script id="data" type="application/json">{json.dumps(data, ensure_ascii=False)}</script></body></html>')
+            f'<script>window.__TITULO = {json.dumps(titulo)};{PAGINAR}</script><script id="data" type="application/json">{json.dumps(data, ensure_ascii=False)}</script></body></html>')
 
 
 if __name__ == '__main__':
-    blocks = json.load(open(sys.argv[1]))
-    open(sys.argv[2], 'w').write(build(blocks, sys.argv[3] if len(sys.argv) > 3 else None))
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('conteudo'); ap.add_argument('saida'); ap.add_argument('--foto'); ap.add_argument('--desc')
+    a = ap.parse_args()
+    open(a.saida, 'w').write(build(json.load(open(a.conteudo)), a.foto, a.desc))
     print('ok')
