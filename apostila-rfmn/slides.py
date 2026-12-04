@@ -16,12 +16,12 @@ html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 @page { size:1600px 900px; margin:0; }
 body { background:#000; }
 .slide { width:1600px; height:900px; position:relative; overflow:hidden; color:var(--text); font-family:var(--sans); break-after:page;
-  background:radial-gradient(70% 80% at 0% 0%, #1B2E46 0%, transparent 60%), linear-gradient(170deg, var(--bg1) 0%, var(--bg2) 50%, var(--bg3) 100%); }
+  background:linear-gradient(170deg, #182A40 0%, var(--bg2) 50%, var(--bg3) 100%); }  /* sem transparência: alguns visualizadores de PDF pintam degradê transparente de rosa */
 .brand { position:absolute; right:108px; top:76px; text-align:right; }
 .brand .n { font-family:var(--serif); font-size:36px; letter-spacing:.2em; color:var(--rg2); margin-right:-.2em; line-height:1; }
 .brand .s { font-family:var(--title); font-size:14px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:#C8CED8; margin-top:12px; margin-right:-.16em; }
 .kicker { position:absolute; left:108px; top:86px; font-family:var(--title); font-size:18px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--rg); max-width:880px; }
-.kicker::after { content:''; display:block; width:450px; height:1.5px; margin-top:16px; background:linear-gradient(90deg, rgba(224,187,162,.7), rgba(224,187,162,0)); }
+.kicker::after { content:''; display:block; width:450px; height:1.5px; margin-top:16px; background:linear-gradient(90deg, #A88F7E, #162739); }
 .title { position:absolute; left:108px; right:108px; top:172px; font-family:var(--title); font-weight:700; font-size:54px; line-height:1.12; text-transform:uppercase; color:var(--cream); letter-spacing:.005em; }
 .title .hl { color:var(--rg); }
 .title .cont { font-family:var(--title); font-weight:500; font-size:16px; letter-spacing:.18em; color:var(--muted); margin-left:18px; vertical-align:middle; }
@@ -67,7 +67,7 @@ td.ev { text-align:center; }
 
 /* capa */
 .capa .foto { position:absolute; right:0; top:0; width:52%; height:100%; background-size:cover; background-position:50% 18%; }
-.capa .foto::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg, #142538 0%, rgba(20,37,56,.6) 25%, rgba(20,37,56,0) 55%); }
+.capa .foto { -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 45%); }
 .capa .ck { position:absolute; left:108px; top:150px; font-family:var(--title); font-size:20px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--rg); }
 .capa .ck::after { content:''; display:block; width:500px; height:1.5px; margin-top:18px; background:linear-gradient(90deg, rgba(224,187,162,.7), rgba(224,187,162,0)); }
 .capa h1 { position:absolute; left:108px; top:310px; width:900px; font-family:var(--title); font-weight:700; font-size:92px; line-height:1.04; text-transform:uppercase; color:var(--cream); }
@@ -86,7 +86,7 @@ td.ev { text-align:center; }
 
 PAGINAR = r"""
 const BRAND = '<div class="brand"><div class="n">LÍVIA SERPA</div><div class="s">Tecnologias aplicadas à estética</div></div>';
-const FOOT = (t) => `<div class="foot"><span>Radiofrequência Microagulhada · Apostila para médicos</span><span>${t}</span></div>`;
+const FOOT = (t) => `<div class="foot"><span>Radiofrequência Microagulhada</span><span>${t}</span></div>`;
 function frame(sec, cont) {
   const s = document.createElement('section');
   s.className = 'slide' + (sec.refs ? ' refs' : '');
@@ -196,9 +196,9 @@ def build(blocks, foto=None):
     img = ''
     if foto:
         img = f'<div class="foto" style="background-image:url(data:image/jpeg;base64,{base64.b64encode(open(foto, "rb").read()).decode()})"></div>'
-    capa = (f'<section class="slide capa">{img}<div class="ck">Curso para médicos</div><h1>Radiofrequência <span class="hl">Microagulhada</span></h1>'
+    capa = (f'<section class="slide capa">{img}<h1>Radiofrequência <span class="hl">Microagulhada</span></h1>'
             '<div class="sub">Da física e da biologia do tecido aos protocolos por indicação, com segurança e nível de evidência em cada recomendação.</div>'
-            '<div class="pill">8 módulos · apostila para médicos</div>'
+            ''
             '<div class="brand"><div class="n">LÍVIA SERPA</div><div class="s">Tecnologias aplicadas à estética</div></div></section>')
     toc_html = ''.join(f'<li data-n="{n}"><span class="tk">{k}</span><span class="tt">{t}</span></li>' for n, k, t in toc)
     sumario = (f'<section class="slide"><div class="kicker">Conteúdo</div><div class="brand"><div class="n">LÍVIA SERPA</div><div class="s">Tecnologias aplicadas à estética</div></div>'
