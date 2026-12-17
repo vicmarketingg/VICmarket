@@ -8,7 +8,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import {createTikTokStyleCaptions} from '@remotion/captions';
-import type {Caption} from '@remotion/captions';
+import type {Caption, TikTokPage} from '@remotion/captions';
 import {BlocoLegenda} from './BlocoLegenda';
 import {Assinatura} from './Assinatura';
 import {marcas} from './marca';
@@ -44,12 +44,14 @@ export const VideoLegendado: React.FC<Props> = ({
   const {fps} = useVideoConfig();
   const marca = marcas[nomeMarca];
 
-  const {pages} = useMemo(
+  const pages = useMemo(
     () =>
-      createTikTokStyleCaptions({
-        captions: listaLegendas as Caption[],
-        combineTokensWithinMilliseconds: msPorBloco,
-      }),
+      quebrarNoFimDaFrase(
+        createTikTokStyleCaptions({
+          captions: listaLegendas as Caption[],
+          combineTokensWithinMilliseconds: msPorBloco,
+        }).pages,
+      ),
     [listaLegendas, msPorBloco],
   );
 
@@ -96,3 +98,21 @@ const AvisoSemVideo: React.FC = () => (
     (sem vídeo em public/)
   </AbsoluteFill>
 );
+
+// Separa num bloco novo a palavra que vem depois de ponto final, "?" ou "!",
+// pra uma frase não dividir a tela com o começo da próxima
+const quebrarNoFimDaFrase = (pages: TikTokPage[]): TikTokPage[] =>
+  pages.flatMap((pagina) => {
+    const grupos: TikTokPage['tokens'][] = [[]];
+    pagina.tokens.forEach((t, i) => {
+      grupos[grupos.length - 1].push(t);
+      const fimDeFrase = /[.?!…]$/.test(t.text.trim());
+      if (fimDeFrase && i < pagina.tokens.length - 1) grupos.push([]);
+    });
+    return grupos.map((tokens) => ({
+      text: tokens.map((t) => t.text).join(''),
+      startMs: tokens[0].fromMs,
+      durationMs: tokens[tokens.length - 1].toMs - tokens[0].fromMs,
+      tokens,
+    }));
+  });

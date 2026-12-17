@@ -5,4 +5,4 @@ public/*.mov
 public/*.mp3
 public/*.wav
 public/*.m4a
-public/legendas.json
+public/legendas*.json

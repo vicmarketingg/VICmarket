@@ -7,7 +7,16 @@ export const Assinatura: React.FC<{a: NonNullable<Marca['assinatura']>}> = ({a})
   const opacidade = interpolate(frame, [0, 15], [0, 1], {extrapolateRight: 'clamp'});
 
   return (
-    <AbsoluteFill style={{alignItems: 'center', paddingTop: 150, opacity: opacidade}}>
+    <AbsoluteFill style={{opacity: opacidade}}>
+      {/* Sombra azul-marinho no topo, pra assinatura aparecer em fundo claro */}
+      <AbsoluteFill
+        style={{
+          height: '24%',
+          background:
+            'linear-gradient(to bottom, rgba(14,25,43,0.78) 0%, rgba(14,25,43,0.45) 55%, rgba(14,25,43,0) 100%)',
+        }}
+      />
+    <AbsoluteFill style={{alignItems: 'center', paddingTop: 150}}>
       <div
         style={{
           fontFamily: a.fonteNome,
@@ -35,6 +44,7 @@ export const Assinatura: React.FC<{a: NonNullable<Marca['assinatura']>}> = ({a})
       >
         {a.subtitulo}
       </div>
+    </AbsoluteFill>
     </AbsoluteFill>
   );
 };
