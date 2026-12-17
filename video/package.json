@@ -4,6 +4,8 @@
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render VideoLegendado out/video.mp4",
+    "render:vick": "remotion render VideoLegendado out/video-vick.mp4",
+    "render:livia": "remotion render LiviaSerpa out/video-livia.mp4",
     "transcrever": "python3 scripts/transcrever.py"
   },
   "dependencies": {

@@ -35,17 +35,33 @@ pip install -r scripts/requirements.txt
    No painel da direita dá para mudar quanto tempo cada bloco de palavras
    fica na tela (`msPorBloco`) e a altura da legenda (`alturaLegenda`).
 
-4. Gere o vídeo final:
+4. Gere o vídeo final na identidade visual de cada marca:
 
    ```bash
-   npm run render
+   npm run render:livia
    ```
 
-   O resultado sai em `out/video.mp4`.
+   ```bash
+   npm run render:vick
+   ```
+
+   O resultado sai em `out/video-livia.mp4` ou `out/video-vick.mp4`.
+
+## Marcas
+
+| Marca | Legenda | Destaque | Extra |
+|---|---|---|---|
+| Lívia Serpa | Montserrat Bold, branco quente `#F6F2E9` | rosé gold `#E0BBA2` | "LÍVIA SERPA / TECNOLOGIAS APLICADAS À ESTÉTICA" no topo, fundo em degradê `#182A40` → `#0E192B` |
+| VICK Marketing | Inter ExtraBold, branco | dourado `#D4AF37` | sem assinatura |
+
+No Studio dá para desligar a assinatura (`mostrarAssinatura`). Para criar
+outra marca, copie um bloco em `src/marca.ts`, adicione o nome dela em
+`src/VideoLegendado.tsx` (campo `marca`) e uma composição em `src/Root.tsx`.
 
 ## Onde mexer
 
-- `src/marca.ts`: cores da marca.
+- `src/marca.ts`: cores e fontes de cada marca.
+- `src/Assinatura.tsx`: nome da marca no topo do vídeo.
 - `src/BlocoLegenda.tsx`: visual da legenda (tamanho, fonte, contorno).
 - `src/VideoLegendado.tsx`: montagem do vídeo.
 - `scripts/transcrever.py`: transcrição com o Whisper.

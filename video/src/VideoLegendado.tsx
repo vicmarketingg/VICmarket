@@ -10,12 +10,17 @@ import {
 import {createTikTokStyleCaptions} from '@remotion/captions';
 import type {Caption} from '@remotion/captions';
 import {BlocoLegenda} from './BlocoLegenda';
-import {cores} from './marca';
+import {Assinatura} from './Assinatura';
+import {marcas} from './marca';
 
 export const propsSchema = z.object({
   // Arquivos dentro da pasta public/
   video: z.string(),
   legendas: z.string(),
+  // Qual identidade visual usar
+  marca: z.enum(['vick', 'liviaSerpa']),
+  // Mostra o nome da marca no topo (só se a marca tiver assinatura)
+  mostrarAssinatura: z.boolean(),
   // Quanto tempo cada bloco de palavras fica na tela (em milissegundos)
   msPorBloco: z.number().min(200).max(5000),
   // Altura da legenda: 0 = topo, 1 = rodapé
@@ -28,6 +33,8 @@ export const propsSchema = z.object({
 export type Props = z.infer<typeof propsSchema>;
 
 export const VideoLegendado: React.FC<Props> = ({
+  marca: nomeMarca,
+  mostrarAssinatura,
   video,
   msPorBloco,
   alturaLegenda,
@@ -35,6 +42,7 @@ export const VideoLegendado: React.FC<Props> = ({
   listaLegendas,
 }) => {
   const {fps} = useVideoConfig();
+  const marca = marcas[nomeMarca];
 
   const {pages} = useMemo(
     () =>
@@ -46,12 +54,14 @@ export const VideoLegendado: React.FC<Props> = ({
   );
 
   return (
-    <AbsoluteFill style={{backgroundColor: cores.tinta}}>
+    <AbsoluteFill style={{background: marca.fundo}}>
       {temVideo ? (
         <OffthreadVideo src={staticFile(video)} style={{objectFit: 'cover'}} />
       ) : (
-        <FundoSemVideo />
+        <AvisoSemVideo />
       )}
+
+      {mostrarAssinatura && marca.assinatura ? <Assinatura a={marca.assinatura} /> : null}
 
       {pages.map((pagina, i) => {
         const proxima = pages[i + 1] ?? null;
@@ -63,7 +73,7 @@ export const VideoLegendado: React.FC<Props> = ({
         const duracao = Math.max(1, Math.round(((fimMs - pagina.startMs) / 1000) * fps));
         return (
           <Sequence key={i} from={inicio} durationInFrames={duracao} layout="none">
-            <BlocoLegenda pagina={pagina} altura={alturaLegenda} />
+            <BlocoLegenda pagina={pagina} altura={alturaLegenda} marca={marca} />
           </Sequence>
         );
       })}
@@ -71,20 +81,18 @@ export const VideoLegendado: React.FC<Props> = ({
   );
 };
 
-// Aparece no Studio enquanto não há vídeo em public/video.mp4
-const FundoSemVideo: React.FC = () => (
+// Aparece no Studio enquanto não há vídeo em public/
+const AvisoSemVideo: React.FC = () => (
   <AbsoluteFill
     style={{
-      background: `radial-gradient(circle at 30% 20%, ${cores.vermelho}, ${cores.vermelhoEscuro} 60%, ${cores.tinta})`,
       justifyContent: 'center',
       alignItems: 'center',
-      color: cores.douradoClaro,
-      fontFamily: 'sans-serif',
-      fontSize: 44,
-      textAlign: 'center',
-      padding: 80,
+      color: 'rgba(255,255,255,0.35)',
+      fontFamily: 'Montserrat',
+      fontWeight: 500,
+      fontSize: 34,
     }}
   >
-    Coloque seu vídeo em public/video.mp4
+    (sem vídeo em public/)
   </AbsoluteFill>
 );

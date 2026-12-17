@@ -1,18 +1,15 @@
-import {AbsoluteFill, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {TikTokPage} from '@remotion/captions';
-import {loadFont} from '@remotion/fonts';
-import {cores} from './marca';
+import type {Marca} from './marca';
 
-// Fonte guardada no projeto (public/fontes), então renderiza mesmo sem internet
-const fontFamily = 'Inter';
-loadFont({family: fontFamily, url: staticFile('fontes/Inter-ExtraBold.woff2'), weight: '800'});
-
-export const BlocoLegenda: React.FC<{pagina: TikTokPage; altura: number}> = ({
+export const BlocoLegenda: React.FC<{pagina: TikTokPage; altura: number; marca: Marca}> = ({
   pagina,
   altura,
+  marca,
 }) => {
   const frame = useCurrentFrame();
   const {fps, height} = useVideoConfig();
+  const l = marca.legenda;
 
   // Entrada com um leve "pulo"
   const entrada = spring({frame, fps, config: {damping: 200}, durationInFrames: 6});
@@ -30,13 +27,14 @@ export const BlocoLegenda: React.FC<{pagina: TikTokPage; altura: number}> = ({
           transform: `translateY(-50%) scale(${escala})`,
           width: '86%',
           textAlign: 'center',
-          fontFamily,
-          fontWeight: 800,
-          fontSize: 86,
+          fontFamily: l.fonte,
+          fontWeight: l.peso,
+          fontSize: l.tamanho,
+          letterSpacing: l.espacoLetras,
           lineHeight: 1.15,
           textTransform: 'uppercase',
-          color: cores.branco,
-          WebkitTextStroke: `14px ${cores.tinta}`,
+          color: l.cor,
+          WebkitTextStroke: `${Math.round(l.tamanho / 6)}px ${l.contorno}`,
           paintOrder: 'stroke',
           whiteSpace: 'pre-wrap',
         }}
@@ -50,7 +48,7 @@ export const BlocoLegenda: React.FC<{pagina: TikTokPage; altura: number}> = ({
               {espaco}
               <span
                 style={{
-                  color: ativa ? cores.dourado : cores.branco,
+                  color: ativa ? l.corDestaque : l.cor,
                   display: 'inline-block',
                   margin: '0 0.04em',
                 }}
