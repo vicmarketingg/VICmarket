@@ -47,12 +47,26 @@ pip install -r scripts/requirements.txt
 
    O resultado sai em `out/video-livia.mp4` ou `out/video-vick.mp4`.
 
+## Destaques e cortes (estilo da Lívia)
+
+A legenda da Lívia mostra a frase em blocos de até 2 linhas, em Playfair
+Display, com as palavras-chave em itálico rosé gold. Depois de rodar o
+Whisper, abra o arquivo de legendas e marque:
+
+- `*palavra*` para destacar uma palavra (de 1 a 3 por frase, pelo sentido).
+  Ex.: `" *investimento*."`
+- `/` no fim de uma palavra para terminar o bloco ali.
+  Ex.: `" sociais/"`
+
+Sem marcações, a legenda é dividida automaticamente: nas vírgulas e no fim
+das frases, e nunca depois de palavras como "de", "que" ou "uma".
+
 ## Marcas
 
 | Marca | Legenda | Destaque | Extra |
 |---|---|---|---|
-| Lívia Serpa | Montserrat Bold, branco quente `#F6F2E9` | rosé gold `#E0BBA2` | "LÍVIA SERPA / TECNOLOGIAS APLICADAS À ESTÉTICA" no topo, fundo em degradê `#182A40` → `#0E192B` |
-| VICK Marketing | Inter ExtraBold, branco | dourado `#D4AF37` | sem assinatura |
+| Lívia Serpa | Playfair Display, branco quente `#F6F2E9`, frases em até 2 linhas | itálico rosé gold `#E0BBA2` nas palavras-chave | "LÍVIA SERPA / TECNOLOGIAS APLICADAS À ESTÉTICA" no topo, fundo em degradê `#182A40` → `#0E192B` |
+| VICK Marketing | Inter ExtraBold, branco, caixa alta | dourado `#D4AF37` na palavra falada | sem assinatura |
 
 No Studio dá para desligar a assinatura (`mostrarAssinatura`). Para criar
 outra marca, copie um bloco em `src/marca.ts`, adicione o nome dela em
@@ -61,6 +75,7 @@ outra marca, copie um bloco em `src/marca.ts`, adicione o nome dela em
 ## Onde mexer
 
 - `src/marca.ts`: cores e fontes de cada marca.
+- `src/LegendaElegante.tsx` e `src/blocos.ts`: legenda da Lívia.
 - `src/Assinatura.tsx`: nome da marca no topo do vídeo.
 - `src/BlocoLegenda.tsx`: visual da legenda (tamanho, fonte, contorno).
 - `src/VideoLegendado.tsx`: montagem do vídeo.

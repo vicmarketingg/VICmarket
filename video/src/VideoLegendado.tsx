@@ -11,6 +11,8 @@ import {createTikTokStyleCaptions} from '@remotion/captions';
 import type {Caption, TikTokPage} from '@remotion/captions';
 import {BlocoLegenda} from './BlocoLegenda';
 import {Assinatura} from './Assinatura';
+import {LegendaElegante, Pelicula} from './LegendaElegante';
+import {montarBlocos} from './blocos';
 import {marcas} from './marca';
 
 export const propsSchema = z.object({
@@ -55,6 +57,17 @@ export const VideoLegendado: React.FC<Props> = ({
     [listaLegendas, msPorBloco],
   );
 
+  const blocos = useMemo(
+    () =>
+      montarBlocos(listaLegendas as Caption[], {
+        // ~0,45 da altura da letra é a largura média de um caractere; 860px é a
+        // largura segura, longe dos ícones laterais do Instagram e do TikTok
+        letrasPorLinha: Math.floor(860 / (marca.legenda.tamanho * 0.45)),
+        palavrasPorLinha: 6,
+      }),
+    [listaLegendas, marca],
+  );
+
   return (
     <AbsoluteFill style={{background: marca.fundo}}>
       {temVideo ? (
@@ -65,7 +78,22 @@ export const VideoLegendado: React.FC<Props> = ({
 
       {mostrarAssinatura && marca.assinatura ? <Assinatura a={marca.assinatura} /> : null}
 
-      {pages.map((pagina, i) => {
+      {marca.estilo === 'elegante' ? (
+        <>
+          <Pelicula />
+          {blocos.map((bloco, i) => {
+            const inicio = Math.round((bloco.inicioMs / 1000) * fps);
+            const fim = Math.round((bloco.fimMs / 1000) * fps);
+            return (
+              <Sequence key={i} from={inicio} durationInFrames={Math.max(1, fim - inicio)} layout="none">
+                <LegendaElegante bloco={bloco} altura={alturaLegenda} marca={marca} />
+              </Sequence>
+            );
+          })}
+        </>
+      ) : null}
+
+      {marca.estilo === 'karaoke' && pages.map((pagina, i) => {
         const proxima = pages[i + 1] ?? null;
         const inicio = Math.round((pagina.startMs / 1000) * fps);
         const fimMs = Math.min(

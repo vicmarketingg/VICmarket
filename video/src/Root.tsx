@@ -80,7 +80,7 @@ export const RemotionRoot: React.FC = () => {
           video: 'video.mp4',
           legendas: 'legendas.json',
           msPorBloco: 1200,
-          alturaLegenda: 0.7,
+          alturaLegenda: 0.66,
           temVideo: false,
           listaLegendas: [],
         }}
